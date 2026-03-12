@@ -1,0 +1,17 @@
+<h1>{{ post.title }}</h1>
+
+<p>Author: {{ post.author.name }}</p>
+<p>Date: {{ post.published_date }}</p>
+
+<p>{{ post.content }}</p>
+
+<h2>Comments</h2>
+
+{% for comment in comments %}
+<p><b>{{ comment.author_name }}</b></p>
+<p>{{ comment.text }}</p>
+<p>{{ comment.created_date }}</p>
+<hr>
+{% empty %}
+<p>No comments yet</p>
+{% endfor %}
